@@ -1,0 +1,30 @@
+server:
+  port: 8083
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/fund_transfer
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: rail-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+app:
+  kafka:
+    topics:
+      routed: transfer.routed
+      settled: transfer.settled
+      failed: transfer.failed
+
+railSim:
+  maxAttempts: 3
+  initialBackoffMs: 400
+  fedwireMaxAmount: 500000

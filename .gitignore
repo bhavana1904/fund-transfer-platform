@@ -1,0 +1,6 @@
+# Project exclude paths
+/rail-adapter-service/target/
+/routing-service/target/
+/transfer-intake-service/target/
+/transfer-ledger-service/target/
+/validation-service/target/
